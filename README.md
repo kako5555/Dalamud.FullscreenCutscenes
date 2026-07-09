@@ -1,4 +1,4 @@
-# Ultrawide Cutscenes
+# Ultrawide Cutscenes Reborn
 
 A Dalamud plugin for FFXIV that **removes the letterboxing bars** shown during cutscenes, so they fill your whole (ultrawide) screen instead of being cropped to a 16:9 letterbox.
 
@@ -6,7 +6,9 @@ A Dalamud plugin for FFXIV that **removes the letterboxing bars** shown during c
 
 ## Maintenance
 
-This plugin was originally written by **Maple** ([MapleHinata](https://github.com/MapleHinata)), who stepped away after leaving the game. It is now **maintained and kept up to date by [Kako5555](https://github.com/kako5555)** — updated for the current Dalamud API so it keeps working across game and Dalamud patches.
+This is a **community-maintained revival** of Maple's *Ultrawide Cutscenes*. The original was written by **Maple** ([MapleHinata](https://github.com/MapleHinata)), who stepped away after leaving the game. This build is **maintained and kept up to date by [Kako5555](https://github.com/kako5555)** — updated for the current Dalamud API so it keeps working across game and Dalamud patches.
+
+It ships under a distinct plugin identity (**Ultrawide Cutscenes Reborn**) so it can be installed independently of the original, which still exists in the official Dalamud repo.
 
 Original discovery credit to **aers**, and the base sample plugin to **goat**.
 
@@ -18,7 +20,7 @@ Original discovery credit to **aers**, and the base sample plugin to **goat**.
    https://raw.githubusercontent.com/kako5555/Dalamud.FullscreenCutscenes/main/pluginmaster.json
    ```
    Click the **+**, then **Save**.
-3. Open `/xlplugins`, search **Ultrawide Cutscenes**, and install.
+3. Open `/xlplugins`, search **Ultrawide Cutscenes Reborn**, and install.
 
 Prefer a manual download? Grab `latest.zip` from the [Releases](https://github.com/kako5555/Dalamud.FullscreenCutscenes/releases) page.
 
@@ -41,7 +43,7 @@ cd Dalamud.FullscreenCutscenes
 dotnet build -c Release
 ```
 
-The installable package (`latest.zip`) is written to `Dalamud.FullscreenCutscenes/bin/Release/Dalamud.FullscreenCutscenes/`. For a dev install, add that build-output folder under `/xlsettings` → Experimental → **Dev Plugin Locations**, then enable it in `/xlplugins` → Dev Tools.
+The installable package (`latest.zip`) is written to `Dalamud.FullscreenCutscenes/bin/Release/UltrawideCutscenesReborn/`. For a dev install, add that build-output folder under `/xlsettings` → Experimental → **Dev Plugin Locations**, then enable it in `/xlplugins` → Dev Tools.
 
 ## How it works
 

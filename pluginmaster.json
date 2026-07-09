@@ -1,10 +1,10 @@
 [
   {
     "Author": "goat, Maple, Kako5555",
-    "Name": "Ultrawide Cutscenes",
-    "InternalName": "Dalamud.FullscreenCutscenes",
+    "Name": "Ultrawide Cutscenes Reborn",
+    "InternalName": "UltrawideCutscenesReborn",
     "AssemblyVersion": "1.1.0.0",
-    "Description": "Removes the letterboxing bars during cutscenes so they fill your whole (ultrawide) screen instead of being cropped to 16:9. Beware: with the bars gone you may see things outside the intended frame, such as NPCs popping in or T-posing. Originally by Maple; now maintained and kept up to date by Kako5555.",
+    "Description": "Community-maintained (reborn) build of Ultrawide Cutscenes. Removes the letterboxing bars during cutscenes so they fill your whole (ultrawide) screen instead of being cropped to 16:9. Beware: with the bars gone you may see things outside the intended frame, such as NPCs popping in or T-posing. Originally by Maple; now maintained and kept up to date by Kako5555.",
     "Punchline": "Remove letterboxing from cutscenes on ultrawide monitors.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/kako5555/Dalamud.FullscreenCutscenes",

@@ -3,6 +3,7 @@
   <PropertyGroup>
     <Authors>Kako5555</Authors>
     <Company></Company>
+    <AssemblyName>UltrawideCutscenesReborn</AssemblyName>
     <Version>1.1.0.0</Version>
     <Description>Remove letterboxing from cutscenes on ultrawide monitors.</Description>
     <Copyright></Copyright>
