@@ -1,0 +1,24 @@
+[
+  {
+    "Author": "goat, Maple, Kako5555",
+    "Name": "Ultrawide Cutscenes",
+    "InternalName": "Dalamud.FullscreenCutscenes",
+    "AssemblyVersion": "1.1.0.0",
+    "Description": "Removes the letterboxing bars during cutscenes so they fill your whole (ultrawide) screen instead of being cropped to 16:9. Beware: with the bars gone you may see things outside the intended frame, such as NPCs popping in or T-posing. Originally by Maple; now maintained and kept up to date by Kako5555.",
+    "Punchline": "Remove letterboxing from cutscenes on ultrawide monitors.",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/kako5555/Dalamud.FullscreenCutscenes",
+    "Tags": [ "ultrawide", "cutscene", "fullscreen", "letterbox" ],
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "AcceptsFeedback": true,
+    "IconUrl": "https://raw.githubusercontent.com/kako5555/Dalamud.FullscreenCutscenes/main/Dalamud.FullscreenCutscenes/images/icon.png",
+    "DownloadCount": 0,
+    "DownloadLinkInstall": "https://github.com/kako5555/Dalamud.FullscreenCutscenes/releases/latest/download/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/kako5555/Dalamud.FullscreenCutscenes/releases/latest/download/latest.zip",
+    "DownloadLinkTesting": "https://github.com/kako5555/Dalamud.FullscreenCutscenes/releases/latest/download/latest.zip"
+  }
+]

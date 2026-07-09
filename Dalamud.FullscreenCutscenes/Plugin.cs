@@ -52,6 +52,13 @@ namespace Dalamud.FullscreenCutscenes
                 this.updateLetterboxingHook = gameInteropProvider.HookFromAddress<UpdateLetterboxingDelegate>(ptr, UpdateLetterboxingDetour);
                 this.updateLetterboxingHook.Enable();
             }
+            else
+            {
+                this.PluginLog.Error(
+                    "Ultrawide Cutscenes: failed to find the letterboxing function signature. " +
+                    "The game may have updated and the signature needs refreshing. " +
+                    "Letterboxing removal will not work until this is fixed.");
+            }
 
             //this.PluginInterface.UiBuilder.Draw += DrawUI;
             //this.PluginInterface.UiBuilder.OpenConfigUi += DrawConfigUI;

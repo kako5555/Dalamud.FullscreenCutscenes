@@ -1,47 +1,50 @@
-# SamplePlugin
+# Ultrawide Cutscenes
 
-Simple example plugin for Dalamud.
+A Dalamud plugin for FFXIV that **removes the letterboxing bars** shown during cutscenes, so they fill your whole (ultrawide) screen instead of being cropped to a 16:9 letterbox.
 
-This is not designed to be the simplest possible example, but it is also not designed to cover everything you might want to do. For more detailed questions, come ask in [the Discord](https://discord.gg/3NMcUV5).
+> ⚠️ **Heads up:** with the bars gone you may see things you aren't "supposed" to — NPCs popping in at the edges, T-posing actors, or unfinished set pieces just outside the intended frame. That's expected.
 
-## Main Points
+## Maintenance
 
-* Simple functional plugin
-  * Slash command
-  * Main UI
-  * Settings UI
-  * Image loading
-  * Plugin json
-* Simple, slightly-improved plugin configuration handling
-* Project organization
-  * Copies all necessary plugin files to the output directory
-    * Does not copy dependencies that are provided by dalamud
-    * Output directory can be zipped directly and have exactly what is required
-  * Hides data files from visual studio to reduce clutter
-    * Also allows having data files in different paths than VS would usually allow if done in the IDE directly
+This plugin was originally written by **Maple** ([MapleHinata](https://github.com/MapleHinata)), who stepped away after leaving the game. It is now **maintained and kept up to date by [Kako5555](https://github.com/kako5555)** — updated for the current Dalamud API so it keeps working across game and Dalamud patches.
 
+Original discovery credit to **aers**, and the base sample plugin to **goat**.
 
-The intention is less that any of this is used directly in other projects, and more to show how similar things can be done.
+## Install
 
-## To Use
-### Building
+1. In-game, open `/xlsettings` → **Experimental**.
+2. Under **Custom Plugin Repositories**, add:
+   ```
+   https://raw.githubusercontent.com/kako5555/Dalamud.FullscreenCutscenes/main/pluginmaster.json
+   ```
+   Click the **+**, then **Save**.
+3. Open `/xlplugins`, search **Ultrawide Cutscenes**, and install.
 
-1. Open up `SamplePlugin.sln` in your C# editor of choice (likely [Visual Studio 2022](https://visualstudio.microsoft.com) or [JetBrains Rider](https://www.jetbrains.com/rider/)).
-2. Build the solution. By default, this will build a `Debug` build, but you can switch to `Release` in your IDE.
-3. The resulting plugin can be found at `SamplePlugin/obj/x64/Debug/SamplePlugin.dll` (or `Release` if appropriate.)
+Prefer a manual download? Grab `latest.zip` from the [Releases](https://github.com/kako5555/Dalamud.FullscreenCutscenes/releases) page.
 
-### Activating in-game
+## Usage
 
-1. Launch the game and use `/xlsettings` in chat or `xlsettings` in the Dalamud Console to open up the Dalamud settings.
-    * In here, go to `Experimental`, and add the full path to the `SamplePlugin.dll` to the list of Dev Plugin Locations.
-2. Next, use `/xlplugins` (chat) or `xlplugins` (console) to open up the Plugin Installer.
-    * In here, go to `Dev Tools > Installed Dev Plugins`, and the `SamplePlugin` should be visible. Enable it.
-3. You should now be able to use `/pmycommand` (chat) or `pmycommand` (console)!
+The plugin is **on by default**. Letterboxing is automatically removed whenever you're watching a cutscene.
 
-Note that you only need to add it to the Dev Plugin Locations once (Step 1); it is preserved afterwards. You can disable, enable, or load your plugin on startup through the Plugin Installer.
+- `/pcutscenes` — toggle the plugin on/off
+- `/pcutscenes true` — force it on
+- `/pcutscenes false` — force it off
 
-### Reconfiguring for your own uses
+Your setting is saved between sessions.
 
-Basically, just replace all references to `SamplePlugin` in all of the files and filenames with your desired name. You'll figure it out 😁
+## Building from source
 
-Dalamud will load the JSON file (by default, `Data/SamplePlugin.json`) next to your DLL and use it for metadata, including the description for your plugin in the Plugin Installer. Make sure to update this with information relevant to _your_ plugin!
+Requires the .NET SDK matching `Dalamud.NET.Sdk/15.0.0` and a working XIVLauncher/Dalamud install.
+
+```bash
+cd Dalamud.FullscreenCutscenes
+dotnet build -c Release
+```
+
+The installable package (`latest.zip`) is written to `Dalamud.FullscreenCutscenes/bin/Release/Dalamud.FullscreenCutscenes/`. For a dev install, add that build-output folder under `/xlsettings` → Experimental → **Dev Plugin Locations**, then enable it in `/xlplugins` → Dev Tools.
+
+## How it works
+
+The game runs an "update letterboxing" routine while a cutscene plays. This plugin hooks that routine and, when a cutscene is active, clears the letterbox flag before the original code runs — leaving the rest of the cutscene logic untouched.
+
+If FFXIV updates and the function signature changes, letterbox removal will stop working and the plugin logs an error (visible in `/xllog`). If you notice that, please [open an issue](https://github.com/kako5555/Dalamud.FullscreenCutscenes/issues).
